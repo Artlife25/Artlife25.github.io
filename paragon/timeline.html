@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Timeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@500;600;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#1d0f0d;--bg2:#231714;--cyan:#3FC8F2;--blue:#2E9BD6;--ink:#F4F4F2;--muted:#9c938f;--grey:#5a4f4b;--line:#3a2e2b}
+*{box-sizing:border-box}html,body{margin:0;background:transparent}
+body{font-family:Montserrat,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+.card{background:radial-gradient(120% 140% at 85% 0%,#12303d 0%,var(--bg2) 45%,var(--bg) 100%);border-radius:14px;padding:22px 24px 16px;border:1px solid #2c3f47;overflow:hidden}
+.kick{font-family:Michroma,Montserrat,sans-serif;letter-spacing:.22em;font-size:11px;color:var(--cyan);text-transform:uppercase}
+h2{margin:8px 0 4px;font-size:22px;line-height:1.25;font-weight:800}
+.sub{color:#c9c2be;font-size:14px;margin:0 0 14px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+button{font:600 13px Montserrat,Arial,sans-serif;color:var(--ink);background:rgba(63,200,242,.10);border:1px solid rgba(63,200,242,.35);border-radius:999px;padding:7px 14px;cursor:pointer}
+button.on{background:var(--blue);border-color:var(--blue)}
+button.rp{margin-left:auto;background:transparent;border-color:#5a4f4b}
+svg{width:100%;height:auto;display:block}
+.src{color:var(--muted);font-size:11px;margin-top:8px}
+.src b{font-family:Michroma,sans-serif;font-weight:400;letter-spacing:.15em;color:#c9ced6}
+</style></head><body><div class="card">
+<div class="kick">Timeline</div><h2>Four decades from one halal brand to a global stage</h2>
+<p class="sub">Dr. Sari Chairunnisa, ParagonCorp and Indonesia’s changing beauty standard. Tap a milestone.</p>
+<div class="btns"><button class="rp" id="rp">Replay ↻</button></div>
+<div style="position:relative;padding-left:96px" id="w"><div id="ln" style="position:absolute;left:104px;top:10px;bottom:24px;width:2px;background:#5a4f4b;transform-origin:top;transform:scaleY(0);transition:transform 2.6s cubic-bezier(.2,.8,.2,1)"></div><div id="m"></div></div>
+<div id="card" style="margin-top:10px;padding:12px 14px;border-radius:8px;background:rgba(46,155,214,.14);border:1px solid rgba(63,200,242,.5)"></div><div class="src">Sources: WorldsEdge Media interview, April 4, 2025; WIPO; Monocle; GCI Magazine · <b>WORLDSEDGE MEDIA</b></div><script>
+function onView(el,fn){if('IntersectionObserver'in window){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){fn();io.disconnect()}},{threshold:.3});io.observe(el)}else fn()}
+function fit(){parent&&parent.postMessage&&parent.postMessage({weH:document.body.scrollHeight},'*')}addEventListener('load',fit);addEventListener('resize',fit);
+</script><script>
+const M=[["1983", "Sari Chairunnisa is born", "Her teen years: the Beverly Hills, 90210 beauty ideal", "Interview"], ["1985", "Nurhayati Subakat, a pharmacist, founds the company", "Later renamed ParagonCorp", "WIPO"], ["1995", "Wardah launches as a halal cosmetics brand", "Halal certification built in from sourcing to shelf", "WIPO"], ["1998", "Suharto\u2019s 30-year rule ends", "She links it to Indonesians expressing Muslim identity", "Monocle"], ["~2010", "The standard widens", "\u201cMore various skin tones, more various clothing\u201d", "Interview"], ["2014", "She joins Paragon", "Runs product safety and efficacy testing", "Interview"], ["2016", "She takes over all of R&D", "Testing every claim before it reaches a shelf", "Interview"], ["Mar 2025", "11 C&T All\u0113 Awards in New Jersey", "Paragon\u2019s first time entering", "GCI Magazine"], ["Apr 2025", "WorldsEdge interview", "Halal as \u201csustainability, transparency, representation\u201d", "Interview"]];let sel=M.length-1,on=false;const m=document.getElementById('m');
+m.innerHTML=M.map((r,i)=>`<div class="r" data-i="${i}" style="position:relative;cursor:pointer;padding:6px 8px 6px 30px;border-radius:6px;opacity:0;transform:translateX(-12px);transition:opacity .5s ${.2+i*.27}s,transform .6s cubic-bezier(.2,.8,.2,1) ${.2+i*.27}s,background .2s"><span class="y" style="position:absolute;left:-92px;width:78px;text-align:right;font-weight:800;font-size:14px;top:7px">${r[0]}</span><span class="dot" style="position:absolute;left:3px;top:11px;width:12px;height:12px;border-radius:50%;background:#9c938f"></span><div style="font-weight:600;font-size:15px">${r[1]}</div><div style="font-size:13px;color:#b9b1ad">${r[2]}</div></div>`).join('');
+const rows=[...m.children];rows.forEach(el=>el.onclick=()=>{sel=+el.dataset.i;paint()});
+function paint(){rows.forEach((el,i)=>{const a=i==sel;el.style.background=a?'rgba(63,200,242,.10)':'transparent';el.querySelector('.y').style.color=a?'#3FC8F2':'#F4F4F2';const d=el.querySelector('.dot');d.style.background=a?'#3FC8F2':'#9c938f';d.style.boxShadow=a?'0 0 0 5px rgba(63,200,242,.25)':'none'});const r=M[sel];card.innerHTML=`<div style="font-size:22px;font-weight:800;color:#3FC8F2">${r[0]}</div><div style="font-weight:600">${r[1]}</div><div style="font-size:13px;color:#c9c2be">${r[2]}</div><div style="font-size:11px;color:#9c938f;margin-top:4px">Source: ${r[3]}</div>`}
+function draw(){ln.style.transform=on?'scaleY(1)':'scaleY(0)';rows.forEach(el=>{el.style.opacity=on?1:0;el.style.transform=on?'none':'translateX(-12px)'});card.style.opacity=on?1:0;card.style.transition='opacity .6s 2.6s'}
+rp.onclick=()=>{on=false;draw();setTimeout(()=>{on=true;draw()},120)};paint();draw();onView(w,()=>{on=true;draw()});
+</script></div></body></html>

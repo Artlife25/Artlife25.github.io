@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The sunscreen gap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@500;600;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#1d0f0d;--bg2:#231714;--cyan:#3FC8F2;--blue:#2E9BD6;--ink:#F4F4F2;--muted:#9c938f;--grey:#5a4f4b;--line:#3a2e2b}
+*{box-sizing:border-box}html,body{margin:0;background:transparent}
+body{font-family:Montserrat,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+.card{background:radial-gradient(120% 140% at 85% 0%,#12303d 0%,var(--bg2) 45%,var(--bg) 100%);border-radius:14px;padding:22px 24px 16px;border:1px solid #2c3f47;overflow:hidden}
+.kick{font-family:Michroma,Montserrat,sans-serif;letter-spacing:.22em;font-size:11px;color:var(--cyan);text-transform:uppercase}
+h2{margin:8px 0 4px;font-size:22px;line-height:1.25;font-weight:800}
+.sub{color:#c9c2be;font-size:14px;margin:0 0 14px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+button{font:600 13px Montserrat,Arial,sans-serif;color:var(--ink);background:rgba(63,200,242,.10);border:1px solid rgba(63,200,242,.35);border-radius:999px;padding:7px 14px;cursor:pointer}
+button.on{background:var(--blue);border-color:var(--blue)}
+button.rp{margin-left:auto;background:transparent;border-color:#5a4f4b}
+svg{width:100%;height:auto;display:block}
+.src{color:var(--muted);font-size:11px;margin-top:8px}
+.src b{font-family:Michroma,sans-serif;font-weight:400;letter-spacing:.15em;color:#c9ced6}
+</style></head><body><div class="card">
+<div class="kick">Sunscreen · data</div><h2>Only a quarter of Indonesians use sunscreen, Monocle reports</h2>
+<p class="sub">Each dot is 1 million people: about 71 million of 282 million use it</p>
+<div class="btns"><button id="b1" class="on">Who uses it</button><button id="b2">The gap</button><button class="rp" id="rp">Replay ↻</button></div>
+<svg viewBox="0 0 760 300" id="s"></svg><div class="src">Source: Monocle, 2025 · <b>WORLDSEDGE MEDIA</b></div><script>
+function onView(el,fn){if('IntersectionObserver'in window){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){fn();io.disconnect()}},{threshold:.3});io.observe(el)}else fn()}
+function fit(){parent&&parent.postMessage&&parent.postMessage({weH:document.body.scrollHeight},'*')}addEventListener('load',fit);addEventListener('resize',fit);
+</script><script>
+const N=282,U=71,cols=24,g=20,x0=14,y0=14;let mode=0,on=false;const s=document.getElementById('s');
+let h='';for(let i=0;i<N;i++){const cx=x0+(i%cols)*g,cy=y0+Math.floor(i/cols)*g;h+=`<circle cx="${cx}" cy="${cy}" r="7" fill="#4a3f3b" class="d" style="opacity:0;transition:opacity .3s ${i*.004}s"/><circle cx="${cx}" cy="${cy}" r="7" fill="#3FC8F2" class="l" data-i="${i}" style="opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.3)"/>`}
+h+=`<text id="p" x="520" y="60" fill="#3FC8F2" font-size="56" font-weight="800">0%</text><text id="pl" x="522" y="88" fill="#F4F4F2" font-size="15">use sunscreen: about 71 million</text><text id="q" x="520" y="160" fill="#9c938f" font-size="34" font-weight="800">75%</text><text id="ql" x="522" y="184" fill="#9c938f" font-size="15">do not</text>`;
+s.innerHTML=h;const L=[...s.querySelectorAll('.l')],D=[...s.querySelectorAll('.d')];let timer;
+function draw(){D.forEach(d=>d.style.opacity=on?1:0);L.forEach((c,i)=>{const lit=mode?i>=U:i<U,del=mode?Math.max(0,i-U)*.004:.9+i*.012;c.style.transition=`opacity .35s ${del}s,transform .35s ${del}s`;c.style.opacity=on&&lit?1:0;c.style.transform=on&&lit?'scale(1)':'scale(.3)'});
+pl.textContent=mode?'do not: about 211 million people':'use sunscreen: about 71 million';q.textContent=mode?'25%':'75%';ql.textContent=mode?'use sunscreen':'do not';
+clearInterval(timer);if(mode){p.textContent='75%'}else{let k=0;p.textContent='0%';if(on)timer=setInterval(()=>{k++;p.textContent=k+'%';if(k>=25)clearInterval(timer)},60)}
+b1.classList.toggle('on',!mode);b2.classList.toggle('on',!!mode)}
+b1.onclick=()=>{mode=0;draw()};b2.onclick=()=>{mode=1;draw()};rp.onclick=()=>{on=false;draw();setTimeout(()=>{on=true;draw()},120)};
+draw();onView(s,()=>{on=true;draw()});
+</script></div></body></html>

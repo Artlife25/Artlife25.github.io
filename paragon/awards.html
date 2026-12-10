@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Eleven awards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@500;600;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#1d0f0d;--bg2:#231714;--cyan:#3FC8F2;--blue:#2E9BD6;--ink:#F4F4F2;--muted:#9c938f;--grey:#5a4f4b;--line:#3a2e2b}
+*{box-sizing:border-box}html,body{margin:0;background:transparent}
+body{font-family:Montserrat,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+.card{background:radial-gradient(120% 140% at 85% 0%,#12303d 0%,var(--bg2) 45%,var(--bg) 100%);border-radius:14px;padding:22px 24px 16px;border:1px solid #2c3f47;overflow:hidden}
+.kick{font-family:Michroma,Montserrat,sans-serif;letter-spacing:.22em;font-size:11px;color:var(--cyan);text-transform:uppercase}
+h2{margin:8px 0 4px;font-size:22px;line-height:1.25;font-weight:800}
+.sub{color:#c9c2be;font-size:14px;margin:0 0 14px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+button{font:600 13px Montserrat,Arial,sans-serif;color:var(--ink);background:rgba(63,200,242,.10);border:1px solid rgba(63,200,242,.35);border-radius:999px;padding:7px 14px;cursor:pointer}
+button.on{background:var(--blue);border-color:var(--blue)}
+button.rp{margin-left:auto;background:transparent;border-color:#5a4f4b}
+svg{width:100%;height:auto;display:block}
+.src{color:var(--muted);font-size:11px;margin-top:8px}
+.src b{font-family:Michroma,sans-serif;font-weight:400;letter-spacing:.15em;color:#c9ced6}
+</style></head><body><div class="card">
+<div class="kick">Awards · data</div><h2>11 awards on Paragon’s first entry</h2>
+<p class="sub">2025 C&amp;T Allē Awards, March 12, 2025, Long Branch, N.J. · 11 wins across 6 brands</p>
+<div class="btns"><button id="f0" class="on">All</button><button id="f1">Wardah</button><button id="f2">Other brands</button><button class="rp" id="rp">Replay ↻</button></div>
+<div style="display:flex;align-items:baseline;gap:10px;margin:4px 0 10px"><span id="n" style="font-size:52px;font-weight:800;color:#3FC8F2;line-height:1">0</span><span id="nl" style="color:#c9c2be;font-size:13px">wins, first entry</span></div>
+<div id="g" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px"></div><div class="src">Source: GCI Magazine winners list, March 12, 2025. Beyondly is listed under PT Paranova Global Optima, a ParagonCorp group member · <b>WORLDSEDGE MEDIA</b></div><script>
+function onView(el,fn){if('IntersectionObserver'in window){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){fn();io.disconnect()}},{threshold:.3});io.observe(el)}else fn()}
+function fit(){parent&&parent.postMessage&&parent.postMessage({weH:document.body.scrollHeight},'*')}addEventListener('load',fit);addEventListener('resize',fit);
+</script><script>
+const A=[["Wardah", "Dark Spot Corrector Gel Moisturizer", "Skin/body care"], ["Emina", "GloRad+ Water-Sphere Serum", "Anti-aging"], ["Wardah", "Glasting Liquid Lip", "Color cosmetics"], ["Wardah", "Anti-Dandruff Hijab Expert Shampoo", "Hair/scalp care"], ["Wardah", "UV Shield Physical Sunscreen SPF 50+", "Sun protection"], ["Paragon", "Nature-Charged Antiperspirant", "Bath and hygiene"], ["Earth Love Life", "Balinese Bamboo Body Wash", "Bath and shower"], ["Make Over", "Powerstay 24 hr Matte Powder Foundation", "Color cosmetic"], ["Paragon", "AcnePro Biome Tech + Salicylic Acid", "Ingredient blend"], ["Wardah", "Perfect Complexion Finder", "Beauty device"], ["Beyondly", "Glowlasting Collagen Overnight Moisturizer", "Group member PT Paranova"]];let f=0,on=false,t;const g=document.getElementById('g');
+g.innerHTML=A.map((a,i)=>`<div class="t" title="${a[0]} ${a[1]}: ${a[2]}" style="border-radius:8px;padding:10px 12px;min-height:96px;background:${a[0]=='Wardah'?'rgba(46,155,214,.18)':'rgba(255,255,255,.05)'};border:1px solid ${a[0]=='Wardah'?'rgba(63,200,242,.6)':'#3a2e2b'};opacity:0;transform:translateY(14px);transition:opacity .45s ${i*.12}s,transform .5s cubic-bezier(.2,.8,.2,1) ${i*.12}s"><div style="font-size:11px;color:#9c938f">${a[2]}</div><div style="font-weight:800;margin:4px 0;color:${a[0]=='Wardah'?'#3FC8F2':'#F4F4F2'}">${a[0]}</div><div style="font-size:13px;color:#e9e4e1">${a[1]}</div></div>`).join('');
+const T=[...g.children],show=a=>f==0||(f==1?a[0]=='Wardah':a[0]!='Wardah');
+function draw(){T.forEach((el,i)=>{el.style.opacity=on?(show(A[i])?1:.15):0;el.style.transform=on?'none':'translateY(14px)'});[f0,f1,f2].forEach((b,i)=>b.classList.toggle('on',i==f));
+clearInterval(t);if(f==0){let k=0;n.textContent=on?0:0;if(on)t=setInterval(()=>{k++;n.textContent=k;if(k>=11)clearInterval(t)},140);nl.textContent='wins, first entry'}else{const c=A.filter(show).length;n.textContent=c;nl.textContent=f==1?'Wardah wins':'wins by other group brands'}}
+f0.onclick=()=>{f=0;draw()};f1.onclick=()=>{f=1;draw()};f2.onclick=()=>{f=2;draw()};rp.onclick=()=>{on=false;f=0;draw();setTimeout(()=>{on=true;draw()},120)};
+draw();onView(g,()=>{on=true;draw()});
+</script></div></body></html>
